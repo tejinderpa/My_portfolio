@@ -3,8 +3,26 @@
 import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import { BrainCircuit, Trophy, Code2 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function About() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
+    updateIsMobile();
+
+    mediaQuery.addEventListener("change", updateIsMobile);
+    return () => mediaQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
+  const sectionViewportAmount = isMobile ? 0.05 : 0.12;
+  const itemViewportAmount = isMobile ? 0.04 : 0.1;
+  const itemYOffset = isMobile ? 12 : 20;
+  const itemDuration = isMobile ? 0.45 : 0.8;
+
   const stats = [
     { label: "Projects Built", value: "5+", icon: BrainCircuit, color: "text-blue-400" },
     { label: "LeetCode Solved", value: "500+", icon: Code2, color: "text-violet-400" },
@@ -18,12 +36,12 @@ export default function About() {
         <motion.div 
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true, amount: sectionViewportAmount }}
+          transition={{ duration: itemDuration, ease: "easeOut" }}
           className="flex-1 space-y-8 relative z-10"
         >
           {/* Subtle background glow */}
-          <div className="absolute top-1/4 -left-12 w-64 h-64 bg-accent/20 blur-[100px] rounded-full pointer-events-none -z-10" />
+          <div className="absolute top-1/4 -left-12 w-64 h-64 bg-accent/20 blur-[48px] md:blur-[100px] rounded-full pointer-events-none -z-10" />
 
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium shadow-[0_0_15px_rgba(99,102,241,0.15)]">
@@ -52,13 +70,13 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+          viewport={{ once: true, amount: sectionViewportAmount }}
+          transition={{ duration: itemDuration, ease: "easeOut", delay: 0.1 }}
           className="flex-1 w-full max-w-md lg:max-w-none"
         >
           <div className="glass-card p-8 md:p-10 relative overflow-hidden group">
             {/* Background Glow */}
-            <div className="absolute -top-24 -right-24 w-48 h-48 bg-accent/20 blur-[80px] rounded-full group-hover:bg-accent/30 transition-colors" />
+            <div className="absolute -top-24 -right-24 w-48 h-48 bg-accent/20 blur-[36px] md:blur-[80px] rounded-full group-hover:bg-accent/30 transition-colors" />
             
             <h3 className="text-xl font-bold mb-8 flex items-center gap-2">
               <span className="w-8 h-[1px] bg-accent" />
@@ -69,10 +87,10 @@ export default function About() {
               {stats.map((stat, index) => (
                 <motion.div 
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: itemYOffset }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4 + index * 0.1, duration: 0.5 }}
+                  viewport={{ once: true, amount: itemViewportAmount }}
+                  transition={{ delay: 0.15 + index * 0.06, duration: isMobile ? 0.35 : 0.5 }}
                   className="flex items-center justify-between group/item"
                 >
                   <div className="flex items-center gap-4">

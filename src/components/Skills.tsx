@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import { Terminal, BrainCircuit, Layout, Settings } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const skillCategories = [
   {
@@ -62,6 +63,23 @@ const cardVariants = {
 };
 
 export default function Skills() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
+    updateIsMobile();
+
+    mediaQuery.addEventListener("change", updateIsMobile);
+    return () => mediaQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
+  const headerViewportAmount = isMobile ? 0.05 : 0.1;
+  const gridViewportAmount = isMobile ? 0.06 : 0.14;
+  const staggerDelay = isMobile ? 0.07 : 0.15;
+  const cardYOffset = isMobile ? 18 : 30;
+
   return (
     <SectionWrapper id="skills">
       <div className="max-w-7xl mx-auto space-y-12">
@@ -69,7 +87,7 @@ export default function Skills() {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: headerViewportAmount }}
             className="text-white"
           >
             What I Work With
@@ -77,7 +95,7 @@ export default function Skills() {
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: headerViewportAmount }}
             transition={{ delay: 0.1 }}
             className="max-w-2xl text-muted-foreground text-lg"
           >
@@ -89,13 +107,15 @@ export default function Skills() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: gridViewportAmount }}
+          transition={{ staggerChildren: staggerDelay }}
           className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
         >
           {skillCategories.map((category) => (
             <motion.div
               key={category.title}
               variants={cardVariants}
+              initial={{ opacity: 0, y: cardYOffset }}
               className={`group relative glass-card p-6 md:p-8 transition-all duration-500 md:hover:-translate-y-2 ${category.borderColor}`}
             >
               {/* Animated Gradient Background */}

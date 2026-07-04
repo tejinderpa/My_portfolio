@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface SectionWrapperProps {
@@ -17,6 +17,23 @@ export default function SectionWrapper({
   className,
   fullHeight = true,
 }: SectionWrapperProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
+    updateIsMobile();
+
+    mediaQuery.addEventListener("change", updateIsMobile);
+    return () => mediaQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
+  const revealOffset = isMobile ? 16 : 40;
+  const revealBlur = isMobile ? 6 : 20;
+  const viewportAmount = isMobile ? 0.04 : 0.15;
+  const revealDuration = isMobile ? 0.65 : 1.2;
+
   return (
     <motion.section
       id={id}
@@ -27,12 +44,12 @@ export default function SectionWrapper({
       )}
     >
       <motion.div
-        initial={{ opacity: 0, filter: "blur(20px)", y: 40 }}
+        initial={{ opacity: 0, filter: `blur(${revealBlur}px)`, y: revealOffset }}
         whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ 
-          duration: 1.2, 
-          ease: [0.22, 1, 0.36, 1]
+        viewport={{ once: true, amount: viewportAmount }}
+        transition={{
+          duration: revealDuration,
+          ease: [0.22, 1, 0.36, 1],
         }}
       >
         {children}

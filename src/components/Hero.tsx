@@ -96,13 +96,13 @@ export default function Hero() {
               {/* Profile Photo - Visible primarily on Mobile */}
               <div className="lg:hidden relative mx-auto w-[220px] h-[220px] mt-2 mb-4">
                  {/* Radial Glow Halo behind photo */}
-                 <div className="absolute inset-[-10%] rounded-full bg-blue-500/20 blur-[40px] -z-10" />
+                 <div className="absolute inset-[-10%] rounded-full bg-blue-500/20 blur-[24px] md:blur-[40px] -z-10" />
                  
                  <motion.div
                    initial={{ opacity: 0, scale: 0.9, rotate: -3 }}
                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
                    transition={{ delay: 0.5, duration: 0.6 }}
-                   className="w-full h-full rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_30px_rgba(99,102,241,0.3)] relative bg-[#0a0a0a]"
+                   className="w-full h-full rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_30px_rgba(99,102,241,0.3)] relative bg-[#0a0a0a] backdrop-blur-[2px]"
                  >
                    <Image
                      src="/me.jpg"
@@ -141,11 +141,11 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="https://drive.google.com/uc?export=download&id=1KitHds6hRtyJ6U4afqmoh_MzxopON-Zv"
+                href="https://drive.google.com/file/d/1gdmJdToppId5cZwd-Tjcn3SNXjojsLR9/view?usp=sharing"
                 className="w-full md:w-auto min-h-[44px] justify-center px-8 py-3.5 bg-white/5 border border-white/10 text-white rounded-full font-semibold flex items-center gap-2 hover:bg-white/10 transition-all md:hover:scale-105 active:scale-95 backdrop-blur-md"
               >
                 <Download className="w-4 h-4" />
-                Download Resume
+                My Resume
               </a>
             </motion.div>
 
@@ -244,7 +244,7 @@ export default function Hero() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 md:w-[400px] md:h-[400px] bg-gradient-to-tr from-blue-600/40 via-violet-600/40 to-cyan-400/40 blur-[80px] md:blur-[120px] opacity-60 z-0"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 md:w-[400px] md:h-[400px] bg-gradient-to-tr from-blue-600/40 via-violet-600/40 to-cyan-400/40 blur-[48px] md:blur-[120px] opacity-60 z-0"
               />
               
               <motion.div
@@ -258,13 +258,13 @@ export default function Hero() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-[350px] md:h-[350px] bg-gradient-to-br from-indigo-500/30 via-purple-500/30 to-pink-500/30 blur-[60px] md:blur-[100px] opacity-50 z-0"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-[350px] md:h-[350px] bg-gradient-to-br from-indigo-500/30 via-purple-500/30 to-pink-500/30 blur-[36px] md:blur-[100px] opacity-50 z-0"
               />
 
               {/* Core Image Container */}
               <div className="relative z-10 w-64 h-64 md:w-80 md:h-80 mx-auto">
                  {/* Radial Glow Halo behind photo */}
-                 <div className="absolute inset-[-20%] rounded-full bg-blue-500/20 blur-[60px] md:blur-[80px] -z-10" />
+                 <div className="absolute inset-[-20%] rounded-full bg-blue-500/20 blur-[24px] md:blur-[80px] -z-10" />
 
                  {/* Profile Photo as Clean Cutout/Framed Element */}
                  <motion.div
