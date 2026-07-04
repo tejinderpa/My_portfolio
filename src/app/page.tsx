@@ -14,9 +14,13 @@ export default function Home() {
       <Hero />
       <About />
       <Skills />
-      <WhatDrivesMe />
+      <div className="hidden md:block">
+        <WhatDrivesMe />
+      </div>
       <Projects />
-      <Journey />
+      <div className="hidden md:block">
+        <Journey />
+      </div>
       <Experience />
       <Achievements />
       <Contact />

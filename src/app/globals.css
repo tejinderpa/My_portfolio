@@ -96,6 +96,18 @@
   }
 }
 
+@media (max-width: 768px) {
+  section {
+    content-visibility: visible;
+    contain-intrinsic-size: auto;
+  }
+
+  .glass-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
